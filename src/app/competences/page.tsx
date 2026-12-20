@@ -1,5 +1,6 @@
 // app/competences/page.tsx
 import Link from "next/link";
+import NextLogo from "@/app/assets/next.svg";
 
 type TechItem = {
     name: string;
@@ -18,7 +19,8 @@ type SkillCategory = {
 const idealTechStack: TechItem[] = [
     {
         name: "Next.js",
-        badge: "NX",
+        // badge: "NX",
+        badge: NextLogo,
         role: "Framework Full-Stack",
         description:
             "Rendu hybride (SSR/SSG), App Router, Server Actions et optimisation SEO pour des applications web rapides.",
@@ -117,7 +119,7 @@ export default function CompetencesPage() {
                         Compétences
                     </h1>
                     <p className="mt-3 text-xl font-semibold text-blue-600">
-                        Tech Stack idéale &amp; savoir-faire
+                        Tech Stack idéale & savoir-faire
                     </p>
                     <p className="mt-4 text-base leading-relaxed text-neutral-700 md:text-lg">
                         Étudiant en troisième année de BUT Informatique, je

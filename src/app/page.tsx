@@ -54,7 +54,6 @@ export default function Home() {
                     </div>
 
                     {/* Tech Stack */}
-                    {/* <TechStack/> */}
                     <div className="mt-8">
                         <h1 className="text-4xl font-semibold md:text-left text-center">
                             Ma Tech Stack
@@ -109,7 +108,7 @@ export default function Home() {
 
                     <div className="grid grid-cols-2 gap-8 mt-8">
                         {/* Ma dernière expérience */}
-                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
+                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b bg-[#b2995a] border border-black transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
                             <div className="space-y-4">
                                 {/* Arrière-plan du projet */}
                                 <div className="flex">
@@ -132,7 +131,7 @@ export default function Home() {
                         </div>
 
                         {/* Mon actuelle formation */}
-                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
+                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b bg-[#b2995a]  border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
                             <div className="space-y-4">
                                 {/* Arrière-plan du projet */}
                                 <div className="flex">
@@ -172,7 +171,7 @@ export default function Home() {
 
                     <div className="grid grid-cols-3 gap-8 mt-8">
                         {/* Zync */}
-                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
+                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b bg-[#b2995a]  border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
                             <div className="space-y-4">
                                 {/* Arrière-plan du projet */}
                                 <div className="flex">
@@ -197,7 +196,7 @@ export default function Home() {
                         </div>
 
                         {/* Tennis Clash */}
-                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
+                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b bg-[#b2995a] border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
                             <div className="space-y-4">
                                 {/* Arrière-plan du projet */}
                                 <div className="flex">
@@ -222,7 +221,7 @@ export default function Home() {
                         </div>
 
                         {/* Trips Games Paris */}
-                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
+                        <div className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b bg-[#a7882c] hover:bg-[#007BFF] hover:text-white border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10">
                             <div className="space-y-4">
                                 {/* Arrière-plan du projet */}
                                 <div className="flex">

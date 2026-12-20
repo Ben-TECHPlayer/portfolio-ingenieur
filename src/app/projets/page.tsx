@@ -1,184 +1,207 @@
+// app/projets/page.tsx
 "use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import nextLogo from "@/app/assets/gaming_fc_logo.svg";
-import NextLogo from "@/app/assets/next.svg";
-import ReactLogo from "@/app/assets/react.svg";
-import PostgreSQLLogo from "@/app/assets/postgresql.svg";
-import tsLogo from "@/app/assets/typescript.png";
-import MainLogo from "@/app/assets/gaming_fc_logo.svg";
-import reactLogo from "@/app/assets/react.svg";
-import postgreSQLLogo from "@/app/assets/postgresql.svg";
-import nodeJSLogo from "@/app/assets/nodejs.png";
-import tailwindCSSLogo from "@/app/assets/tailwindcss.webp";
+import Image, { type StaticImageData } from "next/image";
+
 import osakaFirstBackground from "@/app/assets/naomi-osaka-1.jpg";
 import osakaSecondBackground from "@/app/assets/naomi-osaka-2.jpg";
-
 import Contact from "../components/Contact";
 
+type SkillsFilter =
+    | "all"
+    | "web-dev"
+    | "web-design"
+    | "app-dev"
+    | "game-dev"
+    | "data"
+    | "network"
+    | "project-management";
+
+type Project = {
+    id: string;
+    title: string;
+    subtitle: string;
+    href: string;
+    image: StaticImageData;
+    imageAlt: string;
+    categories: Exclude<SkillsFilter, "all">[];
+    tags: string[];
+};
+
+const filterButtons: { id: SkillsFilter; label: string }[] = [
+    { id: "all", label: "Tous" },
+    { id: "web-dev", label: "Développement web" },
+    { id: "web-design", label: "Design web" },
+    { id: "app-dev", label: "Développement mobile" },
+    { id: "game-dev", label: "Jeux vidéo" },
+    { id: "data", label: "Data" },
+    { id: "network", label: "Réseaux" },
+    { id: "project-management", label: "Gestion de projet" },
+];
+
+// Ajuste les catégories (tags de filtre) et sous-titres selon chaque projet
+const projects: Project[] = [
+    {
+        id: "zync",
+        title: "Zync",
+        subtitle: "Automatisation des candidatures",
+        href: "/projets/zync",
+        image: osakaFirstBackground,
+        imageAlt: "Aperçu du projet Zync",
+        categories: ["web-dev", "web-design"],
+        tags: ["Développement web", "Design web"],
+    },
+    {
+        id: "tennis-clash",
+        title: "Tennis Clash Deck",
+        subtitle: "Générateur de compositions",
+        href: "/projets/tennis-clash",
+        image: osakaSecondBackground,
+        imageAlt: "Aperçu du projet Tennis Clash Deck",
+        categories: ["web-dev", "app-dev", "game-dev"],
+        tags: ["Web", "Mobile", "Jeux vidéo"],
+    },
+    {
+        id: "trips-games-paris",
+        title: "Trips Games Paris",
+        subtitle: "Découverte & parcours thématiques à Paris",
+        href: "/projets/trips-games-paris",
+        image: osakaFirstBackground,
+        imageAlt: "Aperçu du projet Trips Games Paris",
+        categories: ["web-dev", "web-design", "project-management"],
+        tags: ["Développement web", "Gestion de projet"],
+    },
+    {
+        id: "neocore",
+        title: "NeoCore",
+        subtitle: "Centralisation des clubs sportifs",
+        href: "/projets/neocore",
+        image: osakaSecondBackground,
+        imageAlt: "Aperçu du projet NeoCore",
+        categories: ["web-dev", "data", "project-management"],
+        tags: ["Full-Stack", "Data", "Gestion de projet"],
+    },
+];
+
 export default function ProjetsPage() {
+    const [skillsFilter, setSkillsFilter] = useState<SkillsFilter>("all");
+
+    const filteredProjects =
+        skillsFilter === "all"
+            ? projects
+            : projects.filter((project) =>
+                  project.categories.includes(skillsFilter),
+              );
+
     return (
-        <div className="min-h-screen bg-stone-50">
-            {/* <Header/> */}
-            <main className="p-20 max-w-7xl mx-auto">
-                {/* <h1>Mes projets</h1> */}
-                <div className="flex sm:flex-row items-center justify-center gap-2.5">
-                    <button className="bg-none border-none cursor-pointer rounded-xl p-4 text-xl no-underline font-semibold transition-colors duration-200 ease-in hover:text-[#007BFF]">
-                        Développement web
-                    </button>
-                    <button className="bg-none border-none cursor-pointer rounded-xl p-4 text-xl no-underline font-semibold transition-colors duration-200 ease-in hover:text-[#007BFF]">
-                        Design web
-                    </button>
-                    <button className="bg-none border-none cursor-pointer rounded-xl p-4 text-xl no-underline font-semibold transition-colors duration-200 ease-in hover:text-[#007BFF]">
-                        Développement mobile
-                    </button>
-                    <button className="bg-none border-none cursor-pointer rounded-xl p-4 text-xl no-underline font-semibold transition-colors duration-200 ease-in hover:text-[#007BFF]">
-                        Jeux vidéo
-                    </button>
-                    <button className="bg-none border-none cursor-pointer rounded-xl p-4 text-xl no-underline font-semibold transition-colors duration-200 ease-in hover:text-[#007BFF]">
-                        Data
-                    </button>
-                    <button className="bg-none border-none cursor-pointer rounded-xl p-4 text-xl no-underline font-semibold transition-colors duration-200 ease-in hover:text-[#007BFF]">
-                        Réseaux
-                    </button>
-                    <button className="bg-none border-none cursor-pointer rounded-xl p-4 text-xl no-underline font-semibold transition-colors duration-200 ease-in hover:text-[#007BFF]">
-                        Gestion de projet
-                    </button>
-                </div>
+        <div className="min-h-screen bg-white text-neutral-900">
+            <main className="mx-auto max-w-6xl px-6 pb-20 pt-8 md:px-10 md:pt-12">
+                {/* Intro */}
+                <section className="max-w-3xl">
+                    <h1 className="text-4xl font-extrabold tracking-tight text-black md:text-5xl">
+                        Mes projets
+                    </h1>
+                    <p className="mt-3 text-xl font-semibold text-blue-600">
+                        Réalisations académiques &amp; personnelles
+                    </p>
+                    <p className="mt-4 text-base leading-relaxed text-neutral-700 md:text-lg">
+                        Une sélection de projets conçus en développement web,
+                        design UI/UX, mobile et gestion de projet. Filtre par
+                        domaine pour explorer les réalisations associées.
+                    </p>
+                </section>
 
-                {/* Panel projets */}
-                <div className="mt-8">
-                    {/* Zync, Tennis Clash, Trips Games Paris */}
-                    {/* <div className="flex flex-row justify-between items-center">
-                        <h1 className="text-4xl font-semibold md:text-left text-center">
-                            Mes projets en vedette
-                        </h1>
-                        <Link href="/projets">
-                            <button className="border-2 border-blue-600 rounded-lg px-4 py-2 text-blue-600 hover:text-white hover:bg-blue-600 font-medium transition-colors duration-300">
-                                Voir mes projets
-                            </button>
-                        </Link>
-                    </div> */}
-
-                    <div className="grid grid-cols-3 gap-8 mt-8">
-                        {/* Zync */}
-                        <Link
-                            href="/projets/zync"
-                            className="group relative cursor-pointer flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10"
-                        >
-                            <div className="space-y-4">
-                                {/* Arrière-plan du projet */}
-                                <div className="flex">
-                                    {/* <Image src={osakaFirstBackground} alt="Tailwind CSS" className="w-full h-auto" /> */}
-                                    <Image
-                                        src={osakaFirstBackground}
-                                        alt="Tailwind CSS"
-                                        className="w-full h-auto rounded-t-2xl"
-                                    />
-                                </div>
-
-                                {/* Titre & Sous-Titre */}
-                                <div className="p-6">
-                                    <h3 className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
-                                        Zync
-                                    </h3>
-                                    {/* <p className="text-ms text-purple-400/90 font-medium mt-0.5">
-                                        Automatisation des candidatures
-                                    </p> */}
-                                </div>
-                            </div>
-                        </Link>
-
-                        {/* Tennis Clash */}
-                        <Link
-                            href="/projets/tennis-clash"
-                            className="group relative cursor-pointer flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10"
-                        >
-                            <div className="space-y-4">
-                                {/* Arrière-plan du projet */}
-                                <div className="flex">
-                                    {/* <Image src={osakaFirstBackground} alt="Tailwind CSS" className="w-full h-auto" /> */}
-                                    <Image
-                                        src={osakaSecondBackground}
-                                        alt="Tailwind CSS"
-                                        className="w-full h-auto rounded-t-2xl"
-                                    />
-                                </div>
-
-                                {/* Titre & Sous-Titre */}
-                                <div className="p-6">
-                                    <h3 className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
-                                        Tennis Clash Deck
-                                    </h3>
-                                    {/* <p className="text-ms text-purple-400/90 font-medium mt-0.5">
-                                        Générateur de compositions
-                                    </p> */}
-                                </div>
-                            </div>
-                        </Link>
-
-                        {/* Trips Games Paris */}
-                        <Link
-                            href="/projets/trips-games-paris"
-                            className="group relative cursor-poin flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10"
-                        >
-                            <div className="space-y-4">
-                                {/* Arrière-plan du projet */}
-                                <div className="flex">
-                                    {/* <Image src={osakaFirstBackground} alt="Tailwind CSS" className="w-full h-auto" /> */}
-                                    <Image
-                                        src={osakaFirstBackground}
-                                        alt="Tailwind CSS"
-                                        className="w-full h-auto rounded-t-2xl"
-                                    />
-                                </div>
-
-                                {/* Titre & Sous-Titre */}
-                                <div className="p-6">
-                                    <h3 className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
-                                        Trips Games Paris
-                                    </h3>
-                                    {/* 
-                                    <p className="text-ms text-purple-400/90 font-medium mt-0.5">
-                                        Automatisation des candidatures
-                                    </p> 
-                                    */}
-                                </div>
-                            </div>
-                        </Link>
-
-                        {/* NeoCore */}
-
-                        <Link
-                            href="/projets/neocore"
-                            className="group relative flex flex-col justify-between rounded-2xl bg-linear-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10"
-                        >
-                            <div className="space-y-4">
-                                <div className="flex">
-                                    <Image
-                                        src={osakaSecondBackground}
-                                        alt="Tailwind CSS"
-                                        className="w-full h-auto rounded-t-2xl"
-                                    />
-                                </div>
-
-                                <div className="p-6">
-                                    <h3 className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
-                                        NeoCore
-                                    </h3>
-                                    <p className="text-ms text-purple-400/90 font-medium mt-0.5">
-                                        Centralisation des clubs sportifs
-                                    </p>
-                                </div>
-                            </div>
-                        </Link>
+                {/* Filtres par compétence */}
+                <section aria-label="Filtrer les projets" className="mt-10">
+                    <div className="flex flex-wrap gap-2.5">
+                        {filterButtons.map((btn) => {
+                            const isActive = skillsFilter === btn.id;
+                            return (
+                                <button
+                                    key={btn.id}
+                                    type="button"
+                                    onClick={() => setSkillsFilter(btn.id)}
+                                    className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition ${
+                                        isActive
+                                            ? "bg-blue-600 text-white shadow-sm"
+                                            : "border border-neutral-300 bg-white text-neutral-700 hover:border-blue-600 hover:text-blue-600"
+                                    }`}
+                                >
+                                    {btn.label}
+                                </button>
+                            );
+                        })}
                     </div>
-                </div>
+                </section>
 
-                {/* Contact */}
-                <Contact />
+                {/* Grille des projets */}
+                <section className="mt-10">
+                    {filteredProjects.length > 0 ? (
+                        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                            {filteredProjects.map((project) => (
+                                <Link
+                                    key={project.id}
+                                    href={project.href}
+                                    className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-600 hover:shadow-md"
+                                >
+                                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FEF3C7]/60">
+                                        <Image
+                                            src={project.image}
+                                            alt={project.imageAlt}
+                                            fill
+                                            className="object-cover transition duration-300 group-hover:scale-105"
+                                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                        />
+                                    </div>
+
+                                    <div className="flex flex-1 flex-col justify-between p-6">
+                                        <div>
+                                            <h2 className="text-xl font-bold text-black transition group-hover:text-blue-600">
+                                                {project.title}
+                                            </h2>
+                                            <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                                                {project.subtitle}
+                                            </p>
+                                        </div>
+
+                                        <div className="mt-5 flex flex-wrap gap-2">
+                                            {project.tags.map((tag) => (
+                                                <span
+                                                    key={tag}
+                                                    className="rounded-full border border-amber-200 bg-[#FEF3C7]/80 px-3 py-1 text-xs font-semibold text-neutral-800"
+                                                >
+                                                    {tag}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="rounded-2xl border border-amber-200/80 bg-[#FEF3C7]/60 p-10 text-center">
+                            <p className="text-base font-semibold text-neutral-800">
+                                Aucun projet n&apos;est encore rattaché à cette
+                                catégorie.
+                            </p>
+                            <button
+                                type="button"
+                                onClick={() => setSkillsFilter("all")}
+                                className="mt-4 cursor-pointer rounded-lg border-2 border-blue-600 bg-white px-5 py-2 text-sm font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white"
+                            >
+                                Afficher tous les projets
+                            </button>
+                        </div>
+                    )}
+                </section>
+
+                {/* Ton composant Contact */}
+                <section id="contact" className="mt-20">
+                    <Contact />
+                </section>
             </main>
-            {/* <Footer/> */}
         </div>
     );
 }
