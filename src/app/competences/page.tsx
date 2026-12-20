@@ -172,6 +172,7 @@ export default function CompetencesPage() {
                                             </p>
                                         </div>
                                     </div>
+
                                     <p className="mt-4 text-sm leading-relaxed text-neutral-800">
                                         {tech.description}
                                     </p>
