@@ -19,8 +19,7 @@ type SkillCategory = {
 const idealTechStack: TechItem[] = [
     {
         name: "Next.js",
-        // badge: "NX",
-        badge: NextLogo,
+        badge: "NX",
         role: "Framework Full-Stack",
         description:
             "Rendu hybride (SSR/SSG), App Router, Server Actions et optimisation SEO pour des applications web rapides.",
